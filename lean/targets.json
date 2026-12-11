@@ -24,6 +24,30 @@
           "value": "该猜想问每一种涡旋数目是否都有一个对称静止的交替符号点涡链，将小规模团簇的存在性实例与数值计算推广到任意规模。"
         }
       },
+      "review": {
+        "boundary_cases": "A single vortex sits at the origin and its interaction sum is empty. Odd sizes retain the central balance equation, and even sizes have only pairs. The zero-size guard excludes the empty cluster.",
+        "correspondence": {
+          "conclusion": "At each positive size the target asserts one ordered configuration whose reflection reverses the indices and whose vertical velocity vanishes at each index. The horizontal velocities vanish on the horizontal axis.",
+          "correspondence": "Zero-based parity reproduces the paper’s one-based charge. The reverse finite index represents reflection of the ordered chain. The vertical pair term reduces to the other vortex’s charge divided by the signed difference of the two positions.",
+          "definitions": "The first two equations of Section Two define the planar ODE, with interaction parameter two and constant precession frequency. Section Four fixes one-based alternating unit charges. The correspondence restricts the ODE to the horizontal axis and translates the labels to zero-based indices.",
+          "hypotheses": "The positive size is arbitrary. The ordered real coordinates keep vortices distinct so that all pair interactions are defined. The constant positive precession frequency admits the unit normalization by positive coordinate scaling.",
+          "reviewer": "site-review-3VVbA4_p5VjCcmMZVBal31a7q_DKuETY1olkaECfBkA",
+          "scope": "The target captures the existence conjecture for both parities. The paragraph about real points gives a reformulation of this existence question with collision constraints. The polygon spectral count and the collinear instability count are separate conjectures.",
+          "source_statement": "Conjecture Four point Five asks for a symmetric collinear fixed point with alternating signs for every positive vortex count. Its next sentences specify opposite pairs and an additional central vortex for odd counts."
+        },
+        "dependencies": "The correspondence uses the paper’s first two equations, the alternating charge convention, rotational symmetry, and the homogeneity of the constant-frequency equations. The target imports Mathlib for finite indices, finite sums, strict order and real arithmetic.",
+        "domains": "The index set consists of all vortices in a positive finite cluster. Its ordered coordinates, charges and balance equations take values in the real numbers.",
+        "evidence": {
+          "audit_sha256": "93cc9334e805a42d4874527956d9d1338136a05235db044137f029ee11c49467",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b9e9da24ddf10ddd5ce1ca92f1ddef327f58dd738a2069e4c65ec2ed0838963"
+        },
+        "nonvacuity": "Each positive size requires an actual real coordinate function with strictly ordered entries. This order makes every pair denominator nonzero, and each vortex has its own velocity constraint.",
+        "preparer": "site-publication-ceb3d049fb227e630af6f1cafea146a12dcb564d",
+        "reviewer": "site-review-3VVbA4_p5VjCcmMZVBal31a7q_DKuETY1olkaECfBkA",
+        "source_sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15",
+        "target_digest": "a9bd7589139762b86b766bb3e8f7ee7a03dc930fd783378b611a6021a04bf6cf"
+      },
       "source": {
         "authors": [
           "Anna M. Barry",
@@ -35,7 +59,7 @@
         "revision": "ceb3d049fb227e630af6f1cafea146a12dcb564d",
         "sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9bd7589139762b86b766bb3e8f7ee7a03dc930fd783378b611a6021a04bf6cf"
     }
   }
