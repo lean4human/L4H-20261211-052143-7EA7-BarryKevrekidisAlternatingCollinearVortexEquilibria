@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052143-7EA7-BarryKevrekidisAlternatingCollinearVortexEquilibria",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$, there are real numbers $x_1<\\cdots<x_N$ such that the point vortices at $(x_j,0)$, with charges $S_j=(-1)^{j+1}$ for $1\\le j\\le N$, form a fixed point at unit precession frequency. Their positions satisfy $x_{N+1-j}=-x_j$ for every $j$. For even $N$ all positions occur in opposite pairs. For odd $N$ there is also a vortex at the origin.",
+          "title": "Barry–Kevrekidis conjecture on symmetric collinear equilibria of alternating point vortices",
+          "value": "The conjecture asks whether a symmetric stationary chain of alternating point vortices exists for every cluster size, extending the existence examples and computations for small clusters."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，都存在实数 $x_1<\\cdots<x_N$，使位于 $(x_j,0)$、拓扑荷为 $S_j=(-1)^{j+1}$ 的点涡在单位进动频率下构成一个平衡构型，其中 $1\\le j\\le N$。对每个 $j$，位置满足 $x_{N+1-j}=-x_j$。当 $N$ 为偶数时，所有位置均关于原点两两配对。当 $N$ 为奇数时，另有一个涡旋位于原点。",
+          "title": "Barry–Kevrekidis 关于交替符号点涡的对称共线平衡猜想",
+          "value": "该猜想问每一种涡旋数目是否都有一个对称静止的交替符号点涡链，将小规模团簇的存在性实例与数值计算推广到任意规模。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna M. Barry",
+          "P. G. Kevrekidis"
+        ],
+        "locator": "Section Four, subsection Two, Conjecture Four point Five, page Thirteen of the second arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Anna M. Barry and P. G. Kevrekidis proposed the conjecture. They credit Farshid Hajir for pointing out its algebraic interpretation as a question about a real point on a variety.",
+        "revision": "ceb3d049fb227e630af6f1cafea146a12dcb564d",
+        "sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15"
+      },
+      "state": "preparing",
+      "target_digest": "a9bd7589139762b86b766bb3e8f7ee7a03dc930fd783378b611a6021a04bf6cf"
+    }
+  }
 }
