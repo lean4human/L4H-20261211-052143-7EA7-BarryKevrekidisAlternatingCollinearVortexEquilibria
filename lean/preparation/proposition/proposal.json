@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$, there are real numbers",
+      "id": "positive-size",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are real numbers $x_1<\\cdots<x_N$ such that the point vortices at $(x_j,0)$",
+      "id": "ordered-real-positions",
+      "lean_fragment": "∃ x : Fin n → ℝ,\n      StrictMono x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with charges $S_j=(-1)^{j+1}$ for $1\\le j\\le N$",
+      "id": "alternating-unit-charges",
+      "lean_fragment": "let charge : Fin n → ℝ := fun j => (-1 : ℝ) ^ j.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Their positions satisfy $x_{N+1-j}=-x_j$ for every $j$. For even $N$ all positions occur in opposite pairs. For odd $N$ there is also a vortex at the origin.",
+      "id": "central-reflection",
+      "lean_fragment": "(∀ j : Fin n, x (Fin.rev j) = -(x j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $\\Omega=1$, vanishing of the vertical velocities is equivalent to\n$$\nS_j x_j+\\sum_{\\substack{1\\le k\\le N\\\\k\\ne j}}\\frac{S_k}{x_j-x_k}=0\n\\qquad (1\\le j\\le N).\n$$",
+      "id": "pointwise-equilibrium",
+      "lean_fragment": "∀ j : Fin n,\n        charge j * x j +\n          (Finset.univ.filter (fun k : Fin n => k ≠ j)).sum\n            (fun k => charge k / (x j - x k)) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ceb3d049fb227e630af6f1cafea146a12dcb564d",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses existence using strictly ordered real positions, alternating unit charges, and reflection about the origin. It requires the balance equation at every vortex at unit precession frequency. Scaling the positions transports a configuration to any positive constant precession frequency.",
+      "credit": "Anna M. Barry and P. G. Kevrekidis proposed the conjecture in Section Four, subsection Two, on page Thirteen of the second arXiv version. They credit Farshid Hajir for pointing out the connection to real points of an algebraic variety.",
+      "motivation": "The paper studies stationary clusters in a planar point vortex model for Bose–Einstein condensates. Its examples and computations for small clusters motivate asking whether a centrally symmetric line of alternating vortices exists for every positive cluster size.",
+      "statement": "For every positive integer $N$, there are real numbers $x_1<\\cdots<x_N$ such that the point vortices at $(x_j,0)$, with charges $S_j=(-1)^{j+1}$ for $1\\le j\\le N$, form a fixed point at unit precession frequency. Their positions satisfy $x_{N+1-j}=-x_j$ for every $j$. For even $N$ all positions occur in opposite pairs. For odd $N$ there is also a vortex at the origin.",
+      "title": "Barry–Kevrekidis conjecture on symmetric collinear equilibria of alternating point vortices"
+    },
+    "zh": {
+      "contribution": "目标用严格递增的实数位置、正负交替的单位荷和关于原点的反射来表示所求构型，并要求单位进动频率下的每个点涡都满足平衡方程。对位置作正比例缩放可得到任意正常数进动频率的构型。",
+      "credit": "安娜·巴里与帕纳约蒂斯·凯夫雷基迪斯在第二版预印本第十三页第四节第二小节提出猜想。原作者感谢法尔希德·哈吉尔指出该问题与代数簇实点之间的联系。",
+      "motivation": "原论文用平面点涡模型研究玻色–爱因斯坦凝聚体中的静止团簇。小规模团簇的构型与数值计算引出了一个存在性问题，即每个正整数规模是否都有关于原点对称的交替符号共线平衡。",
+      "statement": "对每个正整数 $N$，都存在实数 $x_1<\\cdots<x_N$，使位于 $(x_j,0)$、拓扑荷为 $S_j=(-1)^{j+1}$ 的点涡在单位进动频率下构成一个平衡构型，其中 $1\\le j\\le N$。对每个 $j$，位置满足 $x_{N+1-j}=-x_j$。当 $N$ 为偶数时，所有位置均关于原点两两配对。当 $N$ 为奇数时，另有一个涡旋位于原点。",
+      "title": "Barry–Kevrekidis 关于交替符号点涡的对称共线平衡猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052143-7EA7-BarryKevrekidisAlternatingCollinearVortexEquilibria",
+  "review_scope": {
+    "boundary_cases": "A single vortex sits at the origin and its interaction sum is empty. Odd sizes retain the central balance equation, and even sizes have only pairs. The zero-size guard excludes the empty cluster.",
+    "correspondence": {
+      "conclusion": "At each positive size the target asserts one ordered configuration whose reflection reverses the indices and whose vertical velocity vanishes at each index. The horizontal velocities vanish on the horizontal axis.",
+      "correspondence": "Zero-based parity reproduces the paper’s one-based charge. The reverse finite index represents reflection of the ordered chain. The vertical pair term reduces to the other vortex’s charge divided by the signed difference of the two positions.",
+      "definitions": "The first two equations of Section Two define the planar ODE, with interaction parameter two and constant precession frequency. Section Four fixes one-based alternating unit charges. The correspondence restricts the ODE to the horizontal axis and translates the labels to zero-based indices.",
+      "hypotheses": "The positive size is arbitrary. The ordered real coordinates keep vortices distinct so that all pair interactions are defined. The constant positive precession frequency admits the unit normalization by positive coordinate scaling.",
+      "reviewer": "site-review-3VVbA4_p5VjCcmMZVBal31a7q_DKuETY1olkaECfBkA",
+      "scope": "The target captures the existence conjecture for both parities. The paragraph about real points gives a reformulation of this existence question with collision constraints. The polygon spectral count and the collinear instability count are separate conjectures.",
+      "source_statement": "Conjecture Four point Five asks for a symmetric collinear fixed point with alternating signs for every positive vortex count. Its next sentences specify opposite pairs and an additional central vortex for odd counts."
+    },
+    "dependencies": "The correspondence uses the paper’s first two equations, the alternating charge convention, rotational symmetry, and the homogeneity of the constant-frequency equations. The target imports Mathlib for finite indices, finite sums, strict order and real arithmetic.",
+    "domains": "The index set consists of all vortices in a positive finite cluster. Its ordered coordinates, charges and balance equations take values in the real numbers.",
+    "nonvacuity": "Each positive size requires an actual real coordinate function with strictly ordered entries. This order makes every pair denominator nonzero, and each vortex has its own velocity constraint.",
+    "preparer": "site-publication-ceb3d049fb227e630af6f1cafea146a12dcb564d",
+    "reviewer": "site-review-3VVbA4_p5VjCcmMZVBal31a7q_DKuETY1olkaECfBkA",
+    "source_sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15",
+    "target_digest": "a9bd7589139762b86b766bb3e8f7ee7a03dc930fd783378b611a6021a04bf6cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna M. Barry",
+      "P. G. Kevrekidis"
+    ],
+    "locator": "Section Four, subsection Two, Conjecture Four point Five, page Thirteen of the second arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Anna M. Barry and P. G. Kevrekidis proposed the conjecture. They credit Farshid Hajir for pointing out its algebraic interpretation as a question about a real point on a variety.",
+    "revision": "ceb3d049fb227e630af6f1cafea146a12dcb564d",
+    "sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15"
+  },
+  "source_digest": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15",
+  "sources": {
+    "README.md": {
+      "sha256": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    let charge : Fin n → ℝ := fun j => (-1 : ℝ) ^ j.val\n    ∃ x : Fin n → ℝ,\n      StrictMono x ∧\n      (∀ j : Fin n, x (Fin.rev j) = -(x j)) ∧\n      (∀ j : Fin n,\n        charge j * x j +\n          (Finset.univ.filter (fun k : Fin n => k ≠ j)).sum\n            (fun k => charge k / (x j - x k)) = 0)\n",
+    "state": "preparing",
+    "target_digest": "a9bd7589139762b86b766bb3e8f7ee7a03dc930fd783378b611a6021a04bf6cf"
+  },
+  "target_id": "proposition"
+}
