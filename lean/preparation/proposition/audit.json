@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes size zero. Size one fits the wording and the ODE with a single stationary vortex at the origin.",
+      "clause": "positive-size",
+      "conclusion": "For each admitted count the body must supply real coordinates and meet all three configuration conditions.",
+      "definitions": "The natural number is the vortex count and determines the finite set of labels for coordinates and charges.",
+      "dependencies": "The natural order and the finite index type from Mathlib give the size and indexing used by the target.",
+      "hypotheses": "Positivity of the vortex count is the only size guard. This admits both even and odd sizes.",
+      "nonvacuity": "A positive input gives a nonempty set of labels and triggers an actual existential obligation.",
+      "quantifiers": "The universal natural number binder and the strict positivity guard range over every positive cluster size.",
+      "scope_and_credit": "The universal size is the opening quantifier of the existence conjecture of Anna M. Barry and P. G. Kevrekidis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vortex ordering condition holds with no distinct pair. Every larger configuration must satisfy strict inequalities between ordered labels.",
+      "clause": "ordered-real-positions",
+      "conclusion": "The existential witness supplies exactly the strictly increasing real coordinates used by the accompanying reflection and balance constraints.",
+      "definitions": "Each vortex has its listed horizontal coordinate and vertical coordinate zero. Strict monotonicity is relative to the order of the finite labels.",
+      "dependencies": "The order on finite labels and the real numbers gives injectivity from strict monotonicity. The paper’s planar equations are rotation invariant.",
+      "hypotheses": "A centrally symmetric collinear chain can be placed on the horizontal axis by the planar rotational symmetry. Its distinct coordinates can then be sorted.",
+      "nonvacuity": "Strict ordering separates the coordinates of distinct vortices, so all signed pair differences in the balance equations are nonzero.",
+      "quantifiers": "One real coordinate function witnesses the existence claim for each size and supplies a position to every label.",
+      "scope_and_credit": "Ordering chooses labels for the collinear chain of Conjecture Four point Five and makes the collision-free domain of the original ODE explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first label is positive, the second is negative when present, and the alternating rule also applies at the odd central label.",
+      "clause": "alternating-unit-charges",
+      "conclusion": "Both the precession term and the interaction terms use this same charge function with the respective vortex label.",
+      "definitions": "The paper starts its labels at one. Converting a Lean label to the paper label changes the exponent by two, preserving the power of negative one.",
+      "dependencies": "The correspondence uses the alternating charge convention stated at the start of Section Four and natural powers of a real number.",
+      "hypotheses": "Unit charges alternate along the ordered chain. In the planar ODE, reversing all signs multiplies the entire vector field by negative one and preserves its zeros.",
+      "nonvacuity": "The formula gives unit magnitude at every index and fixes the charge choice before the position witness is selected.",
+      "quantifiers": "The fixed charge function defines the charge at every finite label for each cluster size.",
+      "scope_and_credit": "Barry and Kevrekidis supply the model and the alternating sign convention used in Conjecture Four point Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An even size has no middle label. An odd size has one fixed middle label whose real coordinate is zero, and strict ordering excludes a second zero.",
+      "clause": "central-reflection",
+      "conclusion": "Each coordinate equals the negative of its reversed partner, exactly expressing central symmetry of the listed positions.",
+      "definitions": "Finite index reversal exchanges the first and last labels and has the same effect as reversing the one-based labels in the paper.",
+      "dependencies": "This uses finite index reversal, real negation and strict order. The pairing follows from the reversal of an ordered chain under negation.",
+      "hypotheses": "With the points on the horizontal axis, reflection through the origin negates the real coordinate. Strict order pairs positions uniquely.",
+      "nonvacuity": "The condition pairs actual coordinates of a strictly increasing real configuration and forces the origin coordinate at odd sizes.",
+      "quantifiers": "The reflection condition is required at every index of the same existential coordinate function.",
+      "scope_and_credit": "The even and odd patterns occur in the original existence conjecture. The separate conjecture on symmetry of all fixed points has broader quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the sum is empty. At odd sizes the formula includes the centre, where every permitted denominator remains nonzero. The balance equation does not divide by the central coordinate.",
+      "clause": "pointwise-equilibrium",
+      "conclusion": "The vertical velocity equation is zero at every label, so every vortex is fixed. Scaling all coordinates by the reciprocal positive square root of the frequency gives the general positive constant frequency case.",
+      "definitions": "On the horizontal axis the horizontal velocity is zero. The vertical precession term is the local charge times the coordinate at unit frequency, and each pair term uses the other charge.",
+      "dependencies": "The first two source equations, the charge convention and the change of spatial scale justify the scalar form. Lean uses the filtered finite sum over real numbers.",
+      "hypotheses": "The first two source equations have interaction parameter two and constant positive frequency. Distinct coordinates permit a single signed factor to cancel in the vertical pair denominator.",
+      "nonvacuity": "Self-interaction is removed by the index filter, and strict order ensures that every included divisor is nonzero. Every vortex keeps a balance equation.",
+      "quantifiers": "The equation holds at every vortex label. Its interaction sum ranges over every other label in that configuration.",
+      "scope_and_credit": "The paragraph following Conjecture Four point Five gives the equivalent signed sum and credits Farshid Hajir for the algebraic connection. The existence claim and the later stability conjecture have separate conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b9e9da24ddf10ddd5ce1ca92f1ddef327f58dd738a2069e4c65ec2ed0838963",
+  "repository": "lean4human/L4H-20261211-052143-7EA7-BarryKevrekidisAlternatingCollinearVortexEquilibria",
+  "reviewer_operation": "site-review-3VVbA4_p5VjCcmMZVBal31a7q_DKuETY1olkaECfBkA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv text on page Thirteen supplies universal size, existence, central symmetry, collinearity, alternating signs and stationarity, including the two parity cases. The first two equations of Section Two and the charge convention at the start of Section Four determine the balance equations. Positive scaling gives the unit normalization. The frozen manuscript and target cover these requirements through five clauses, with distinct coordinates and a balance equation at every index. The signed sum following the conjecture gives the same equations and keeps the odd centre in the form without division by a position.",
+  "source_digest": "f806c666a20583650922806ad1cfb7fef57e538781caddafa50b358b62441a15",
+  "target_id": "proposition"
+}
